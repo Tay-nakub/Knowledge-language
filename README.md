@@ -103,7 +103,6 @@ python -m http.server 8000
 - [GROUP BY ตามเดือน](docs/sql/126-group-by.md)
 - [Set ID ให้รันตามลำดับ](docs/sql/136-set-id.md)
 - [ตัวอย่าง SQL (รูป)](docs/sql/137-sql.md)
-- [ตัวอย่าง Query เงินเดือน (JOIN หลายตาราง)](docs/sql/138-query-join.md)
 - [TRY / CATCH ใน SQL Server](docs/sql/164-try-catch-sql-server.md)
 - [INSERT แล้วดึง ID ใหม่กลับมา (OUTPUT / SCOPE_IDENTITY)](docs/sql/166-insert-id-output-scope-identity.md)
 - [Collation Thai_CI_AI (เทียบข้อความไทย)](docs/sql/168-collation-thai-ci-ai.md)

@@ -279,7 +279,7 @@ function fromHash(){const m=location.hash.match(/^#t-(\d+)$/);if(m)renderDet(+m[
 window.addEventListener('hashchange',fromHash);
 
 /* ---------- load ---------- */
-fetch('data.json').then(r=>r.json()).then(j=>{
+fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
   D=j;
   docs=D.items.map(r=>{
     const h=r.sections.map(s=>s.heading).join(' '),x=r.sections.flatMap(s=>s.text).join(' ');
