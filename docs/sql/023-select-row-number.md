@@ -13,13 +13,13 @@ source_rows: ["0.28", "1.6"]
 
 ## ใน sql ถ้าเวลา ค้นหาหรือ select อยากให้โชว์เลขบรรทัดด้วย จะใช้วิธีนี้ก็ได้ [No] คือค่าที่จะให้แสดงในช่องไหน
 
-```csharp
+```sql
 ROW_NUMBER() OVER( ORDER BY id ) as [No]
 ```
 
 ## การ select sql โดยเอาค่า ลำดับมาด้วย
 
-```csharp
+```sql
 ROW_NUMBER() OVER( ORDER BY id ) as [No]
 
 ด้านล่างคือจะรีเซตใหม่ถ้ากลุ่มเปลี่ยน
