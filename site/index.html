@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คลังโค้ด Visual Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Sans+Thai:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clear, quick, a working reference tool — calm, exact.
+   IDEA: a Swiss railway timetable for code — index numbers hang in a left column, red rule on top.
+   PICTURE: the search box and live result list ARE the picture.
+   COLOUR and TYPE: white / black / signal red #e4002b / one grey; night #0e0e0e. Archivo + IBM Plex Sans Thai, JetBrains Mono for code.
+   LAYOUT: search band full width; below, list column + detail column; phone stacks, detail opens over list. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e3e3e3,#262626);--soft:light-dark(#f4f4f4,#171717);--red:#e4002b;--code:light-dark(#f6f6f4,#151515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,"IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{border-top:10px solid var(--red);padding:clamp(20px,3vw,40px) max(4vw,16px) 18px;border-bottom:2px solid var(--ink)}
+.top h1{margin:0;font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800;font-stretch:112%;letter-spacing:-.01em;text-wrap:balance}
+.top p{margin:6px 0 18px;color:var(--mut)}
+.sbox{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);padding:0 14px;background:var(--bg);max-width:900px}
+.sbox svg{flex:none}
+.sbox input{flex:1;border:0;outline:0;background:transparent;font-size:clamp(18px,2.2vw,22px);padding:14px 0;min-height:56px}
+.sbox button{border:0;background:none;cursor:pointer;color:var(--mut);min-height:44px;padding:0 6px}
+.hint{margin-top:10px;font-size:14px;color:var(--mut);min-height:22px}
+.hint b{color:var(--ink);font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1.5px solid var(--line);background:var(--bg);padding:6px 12px;min-height:38px;cursor:pointer;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.6;margin-left:4px}
+.lang{border-color:var(--red)}
+.admin{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;padding:10px 14px;border:2px dashed var(--red);font-size:14px}
+.admin[hidden]{display:none}
+.admin a,.acts a{color:var(--ink);font-weight:600;border:1.5px solid var(--ink);padding:5px 12px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.admin a:hover,.acts a:hover{background:var(--ink);color:var(--bg)}
+.acts a.del{border-color:var(--red);color:var(--red)}
+.amut{color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.foot{border-top:2px solid var(--ink);padding:18px max(4vw,16px) 28px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.foot a,.foot button{color:var(--ink)}
+.foot button{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:44px}
+.lang[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-inline:-16px;padding-inline:16px}.chip{flex:none}}
+</style>
+<header class="top">
+  <h1>คลังโค้ด Visual Studio</h1>
+  <p id="sub">C# WinForms · Telerik · SQL Server — กำลังโหลดข้อมูล…</p>
+  <form class="sbox" id="sf" role="search">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 22 22" stroke="currentColor" stroke-width="2.4"/></svg>
+    <input id="q" type="search" autocomplete="off" placeholder="พิมพ์คำค้น เช่น dgv ใส่สี, ตัดคำ sql, รวมไฟล์ pdf" aria-label="ค้นหา">
+    <button type="button" id="clr" aria-label="ล้างคำค้น">ล้าง</button>
+  </form>
+  <div class="hint" id="hint">กด <b>/</b> เพื่อค้นหา · ค้นได้ทั้งไทยและอังกฤษ · ระบบรวมคำเหมือนและยอมให้สะกดผิดเล็กน้อย</div>
+  <div class="chips" id="cats" aria-label="หมวด"></div>
+  <div class="admin" id="admin" hidden>
+    <b>โหมดผู้ดูแล</b>
+    <a id="aNew" target="_blank" rel="noopener">+ เพิ่มเรื่องใหม่</a>
+    <a href="https://github.com/Tay-nakub/knowledge-language/upload/main/images" target="_blank" rel="noopener">อัปโหลดรูป</a>
+    <a href="https://github.com/Tay-nakub/knowledge-language/edit/main/synonyms.json" target="_blank" rel="noopener">แก้คำเหมือน</a>
+    <a href="https://github.com/Tay-nakub/knowledge-language/edit/main/categories.json" target="_blank" rel="noopener">แก้ชื่อหมวด</a>
+    <span class="amut">แก้แล้วเว็บอัปเดตเองภายใน 1–2 นาที</span>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);min-height:70vh}
+.list{border-right:2px solid var(--ink);max-height:calc(100vh - 20px);overflow-y:auto;position:sticky;top:0}
+.count{padding:10px 18px;font-size:14px;color:var(--mut);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
+.it{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 18px 14px 12px;cursor:pointer}
+.it:hover{background:var(--soft)}
+.it[aria-current=true]{background:var(--soft);box-shadow:inset 5px 0 0 var(--red)}
+.num{font-weight:800;font-stretch:112%;font-size:22px;line-height:1.1;text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.it[aria-current=true] .num{color:var(--red)}
+.it h3{margin:0;font-size:16px;line-height:1.35;font-weight:600}
+.meta{font-size:13px;color:var(--mut);margin-top:3px}
+.meta .l{color:var(--red);font-weight:600}
+.empty{padding:28px 18px;color:var(--mut)}
+@media(max-width:820px){.main{grid-template-columns:1fr}.list{max-height:none;position:static;border-right:0}}
+</style>
+<main class="main">
+  <section class="list" id="list" aria-label="ผลการค้นหา"><div class="count">กำลังโหลด…</div></section>
+
+<style>
+.det{padding:clamp(20px,3vw,40px) max(4vw,16px) 60px}
+.dh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2vw,28px);align-items:start;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.big{font-weight:800;font-stretch:118%;font-size:clamp(46px,7vw,84px);line-height:.85;color:var(--red);font-variant-numeric:tabular-nums}
+.dh h2{margin:0 0 8px;font-size:clamp(24px,3vw,34px);line-height:1.15;text-wrap:balance}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:13px;padding:2px 8px;background:var(--soft);border:1px solid var(--line)}
+.path{font:13px "JetBrains Mono",monospace;color:var(--mut);margin-top:10px}
+.note{margin:16px 0 0;padding:10px 14px;border-left:4px solid var(--red);background:var(--soft);font-size:14px}
+.sec h4{font-size:19px;margin:30px 0 8px}
+.sec p{max-width:70ch;white-space:pre-wrap;margin:12px 0}
+.cb{margin:14px 0;border:1px solid var(--line);background:var(--code)}
+.cbh{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.cbh button{border:1.5px solid var(--ink);background:var(--bg);padding:4px 12px;min-height:34px;cursor:pointer;font-size:13px;font-weight:600}
+.cbh button.ok{background:var(--ink);color:var(--bg)}
+pre{margin:0;padding:14px;font:13.5px/1.55 "JetBrains Mono","IBM Plex Sans Thai",monospace;tab-size:4;max-height:620px}
+.k{color:light-dark(#0b4fd1,#7aa7ff);font-weight:600}.s{color:light-dark(#a31515,#f09a8a)}.c{color:light-dark(#2b7a3d,#7fbf87);font-style:italic}.n{color:light-dark(#9b4d00,#e6b673)}
+.sec img{max-width:100%;height:auto;border:1px solid var(--line);margin:12px 0;display:block;background:#fff}
+.back{display:none;border:2px solid var(--ink);background:var(--bg);padding:8px 14px;min-height:44px;margin-bottom:16px;cursor:pointer;font-weight:600}
+.welcome h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px}
+.welcome ul{padding-left:20px;max-width:64ch}
+.welcome kbd{border:1px solid var(--line);padding:0 6px;background:var(--soft);font-family:"JetBrains Mono",monospace}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:820px){.det{display:none}.det.open{display:block;position:fixed;inset:0;overflow-y:auto;background:var(--bg);z-index:10}.back{display:inline-block}}
+</style>
+  <article class="det" id="det" aria-live="polite">
+    <div class="welcome">
+      <h2>เลือกเรื่องจากรายการ หรือพิมพ์คำค้นด้านบน</h2>
+      <ul>
+        <li>ค้นคำไหนในกลุ่มคำเหมือน ก็เจอทั้งกลุ่ม เช่น <kbd>dgv</kbd> = gridview = datagridview, <kbd>สโต</kbd> = stored procedure</li>
+        <li>พิมพ์หลายคำเพื่อให้แคบลง เช่น <kbd>gridview สี</kbd></li>
+        <li>สะกดผิดเล็กน้อยก็ยังเจอ เช่น <kbd>muticombo</kbd> <kbd>herder</kbd></li>
+        <li>ทุกโค้ดมีปุ่มคัดลอก นำไปวางใน Visual Studio ได้เลย</li>
+      </ul>
+      <div class="ex" id="ex"></div>
+    </div>
+  </article>
+</main>
+<footer class="foot">
+  <span>เนื้อหาทั้งหมดเก็บใน <a href="https://github.com/Tay-nakub/knowledge-language" target="_blank" rel="noopener">GitHub: Tay-nakub/knowledge-language</a></span>
+  <button type="button" id="admTog">สำหรับผู้ดูแล</button>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,docs=[],cat='',lang='',cur=null;
+const GH='https://github.com/Tay-nakub/knowledge-language';
+let admin=false;try{admin=localStorage.getItem('kb-admin')==='1'}catch{}
+function newUrl(){
+  const c=cat||'gridview',next=Math.max(0,...docs.map(d=>d.r.id))+1,n=String(next).padStart(3,'0');
+  const tpl=`---\ntitle: "ชื่อเรื่อง"\ncategory: ${c}\ntags: ["คำค้น1", "คำค้น2"]\naliases: ["คำเหมือน"]\n---\n\n# ชื่อเรื่อง\n\nอธิบายว่าใช้เมื่อไร\n\n\`\`\`csharp\n// วางโค้ดที่นี่\n\`\`\`\n\n<!-- ใส่รูป: อัปโหลดรูปไปที่โฟลเดอร์ images แล้วเขียน ![คำอธิบาย](../../images/ชื่อรูป.png) -->\n`;
+  return `${GH}/new/main/docs/${encodeURIComponent(c)}?filename=${n}-new-topic.md&value=${encodeURIComponent(tpl)}`;
+}
+function syncAdmin(){
+  $('#admin').hidden=!admin;$('#admTog').textContent=admin?'ออกจากโหมดผู้ดูแล':'สำหรับผู้ดูแล';
+  if(docs.length){$('#aNew').href=newUrl();$('#aNew').textContent='+ เพิ่มเรื่องใหม่'+(cat?' ในหมวด '+(D.cats[cat]||cat):'');}
+  document.querySelectorAll('.acts').forEach(a=>a.hidden=!admin);
+}
+
+/* ---------- syntax highlight (light) ---------- */
+const KW={
+ csharp:'abstract as base bool break byte case catch char class const continue decimal default delegate do double else enum event false finally float for foreach if in int interface internal is long namespace new null object out override private protected public readonly ref return sealed short static string struct switch this throw true try typeof using var virtual void while get set DateTime List',
+ sql:'select from where and or not in is null as on join left right inner outer full cross group by order having insert into values update set delete declare begin end if else while exec execute create alter drop table procedure proc function returns return use go top distinct case when then cast convert like between union all exists with nolock fetch next cursor open close deallocate varchar nvarchar int datetime bit decimal count sum max min avg isnull coalesce try catch transaction commit rollback output asc desc',
+ vbnet:'dim as new if then else end sub function return string integer for each next while loop'};
+const KS={};for(const l in KW)KS[l]=new Set(KW[l].toLowerCase().split(' '));
+function hl(src,l){
+  const re=l==='sql'?/(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:[^']|'')*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_@#][\w@#]*)/g
+         :/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(@"(?:[^"]|"")*"|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|(\b\d+(?:\.\d+)?[fFmMdD]?\b)|([A-Za-z_][\w]*)/g;
+  let out='',i=0,m;const ks=KS[l]||KS.csharp;
+  while((m=re.exec(src))){
+    out+=esc(src.slice(i,m.index));i=re.lastIndex;
+    if(m[1])out+='<span class="c">'+esc(m[1])+'</span>';
+    else if(m[2])out+='<span class="s">'+esc(m[2])+'</span>';
+    else if(m[3])out+='<span class="n">'+esc(m[3])+'</span>';
+    else out+=ks.has(m[4].toLowerCase())?'<span class="k">'+esc(m[4])+'</span>':esc(m[4]);
+  }
+  return out+esc(src.slice(i));
+}
+
+/* ---------- search ---------- */
+const low=s=>String(s).toLowerCase();
+function lev(a,b,max){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  let p=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const c=[i];let best=i;
+    for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));best=Math.min(best,c[j]);}
+    if(best>max)return max+1;p=c;}
+  return p[b.length];
+}
+function expand(term){
+  const out=new Set([term]);
+  for(const g of D.syn){
+    if(g.some(w=>w===term||(term.length>=3&&w.length>=3&&(w.startsWith(term)||(term.startsWith(w)&&w.length>=4)))))g.forEach(w=>out.add(w));
+  }
+  return [...out];
+}
+function scoreTerm(d,term,exps){
+  let best=0;
+  for(const e of exps){
+    const w=e===term?1:.8;
+    const s=d.t.includes(e)?10:d.k.includes(e)?7:d.h.includes(e)?5:d.x.includes(e)?3:d.c.includes(e)?1.5:0;
+    if(s*w>best)best=s*w;
+  }
+  if(!best&&/^[a-z0-9_.]{4,}$/.test(term)){
+    const max=term.length>=7?2:1;
+    for(const v of d.v)if(lev(term,v,max)<=max){best=4;break;}
+  }
+  return best;
+}
+function search(q){
+  const terms=low(q).split(/\s+/).filter(Boolean);
+  let pool=docs.filter(d=>(!cat||d.r.category===cat)&&(!lang||d.r.langs.includes(lang)));
+  if(!terms.length)return {res:pool,exps:[],loose:false};
+  const ex=terms.map(expand);
+  const run=and=>pool.map(d=>{let sum=0,hit=0;terms.forEach((t,i)=>{const s=scoreTerm(d,t,ex[i]);sum+=s;if(s)hit++;});
+      return {d,sum,hit};}).filter(o=>and?o.hit===terms.length:o.hit>0).sort((a,b)=>b.hit-a.hit||b.sum-a.sum).map(o=>o.d);
+  let res=run(true),loose=false;
+  if(!res.length&&terms.length>1){res=run(false);loose=true;}
+  return {res,exps:ex.flat().filter(e=>!terms.includes(e)),loose};
+}
+
+/* ---------- render ---------- */
+const LANG={csharp:'C#',sql:'SQL',vbnet:'VB.NET',xml:'XML'};
+const pad=n=>String(n).padStart(3,'0');
+function renderCats(){
+  const cnt={};docs.forEach(d=>cnt[d.r.category]=(cnt[d.r.category]||0)+1);
+  const b=(v,l,n,cls='')=>`<button class="chip ${cls}" data-${cls?'lang':'cat'}="${esc(v)}" aria-pressed="${(cls?lang:cat)===v}">${esc(l)}${n!=null?`<small>${n}</small>`:''}</button>`;
+  $('#cats').innerHTML=b('','ทุกหมวด',docs.length)+Object.entries(D.cats).map(([k,v])=>b(k,v,cnt[k]||0)).join('')
+    +b('csharp','C#',null,'lang')+b('sql','SQL',null,'lang');
+}
+function renderList(){
+  const q=$('#q').value.trim();
+  const {res,exps,loose}=search(q);
+  const h=$('#hint');
+  if(q&&exps.length)h.innerHTML='ค้นรวมคำเหมือน: <b>'+esc(exps.slice(0,12).join(', '))+'</b>'+(exps.length>12?' …':'');
+  else if(q)h.textContent='ไม่มีคำเหมือนสำหรับคำนี้ ค้นจากคำที่พิมพ์ (ยอมให้สะกดผิดเล็กน้อย)';
+  else h.innerHTML='กด <b>/</b> เพื่อค้นหา · ค้นได้ทั้งไทยและอังกฤษ · ระบบรวมคำเหมือนและยอมให้สะกดผิดเล็กน้อย';
+  const head=`<div class="count">${res.length} เรื่อง${loose?' · ไม่มีเรื่องที่ตรงทุกคำ แสดงเรื่องที่ตรงบางคำ':''}</div>`;
+  $('#list').innerHTML=head+(res.length?res.slice(0,400).map(d=>{const r=d.r;
+    return `<button class="it" data-id="${r.id}" aria-current="${cur===r.id}"><span class="num">${pad(r.id)}</span><span><h3>${esc(r.title)}</h3><div class="meta">${esc(r.category_name)} · ${r.langs.map(l=>`<span class="l">${esc(LANG[l]||l)}</span>`).join(' ')}${r.merged>1?` · รวม ${r.merged} หัวข้อ`:''}</div></span></button>`}).join('')
+    :'<div class="empty">ไม่พบเรื่องที่ตรงกับคำค้น ลองใช้คำสั้นลง หรือเปลี่ยนหมวด</div>');
+}
+let codeStore=[];
+function renderDet(id){
+  const d=docs.find(x=>x.r.id===id);if(!d)return;
+  cur=id;codeStore=[];const r=d.r;
+  const sec=r.sections.map(s=>`<div class="sec">${s.heading&&s.heading!==r.title?`<h4>${esc(s.heading)}</h4>`:''}
+    ${s.text.map(t=>`<p>${esc(t)}</p>`).join('')}
+    ${s.code.map(c=>{const i=codeStore.push(c.src)-1;return `<div class="cb"><div class="cbh"><span>${esc(LANG[c.lang]||c.lang)}</span><button data-copy="${i}">คัดลอกโค้ด</button></div><pre><code>${hl(c.src,c.lang)}</code></pre></div>`}).join('')}
+    ${s.imgs.map(m=>`<img loading="lazy" src="images/${encodeURIComponent(m)}" alt="${esc(r.title)}">`).join('')}</div>`).join('');
+  $('#det').innerHTML=`<button class="back" id="back">← กลับไปรายการ</button>
+   <div class="dh"><div class="big">${pad(r.id)}</div><div><h2>${esc(r.title)}</h2>
+   <div class="meta">${esc(r.category_name)} · ${r.langs.map(l=>esc(LANG[l]||l)).join(', ')||'ไม่มีโค้ด'}</div>
+   <div class="tags">${r.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+   <div class="path">${esc(r.md)}</div>
+   <div class="acts" ${admin?'':'hidden'}><a href="${GH}/edit/main/${esc(r.md)}" target="_blank" rel="noopener">แก้ไขเรื่องนี้</a><a class="del" href="${GH}/delete/main/${esc(r.md)}" target="_blank" rel="noopener">ลบเรื่องนี้</a><a href="${GH}/blob/main/${esc(r.md)}" target="_blank" rel="noopener">ดูไฟล์บน GitHub</a></div></div></div>
+   ${r.merged>1?`<p class="note">รวมจาก ${r.merged} หัวข้อที่ซ้ำหรือใกล้เคียงกันในไฟล์ Word ต้นฉบับ</p>`:''}${sec}`;
+  $('#det').classList.add('open');$('#det').scrollTop=0;
+  if(window.innerWidth>820)window.scrollTo({top:Math.min(window.scrollY,$('.main').offsetTop)});
+  document.querySelectorAll('.it').forEach(b=>b.setAttribute('aria-current',+b.dataset.id===id));
+  if(location.hash!=='#t-'+pad(id))history.replaceState(null,'','#t-'+pad(id));
+}
+
+/* ---------- events ---------- */
+let tmr;
+$('#q').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(renderList,120)});
+$('#sf').addEventListener('submit',e=>{e.preventDefault();const f=$('.it');if(f)renderDet(+f.dataset.id)});
+$('#clr').addEventListener('click',()=>{$('#q').value='';renderList();$('#q').focus()});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  if('lang' in b.dataset)lang=lang===b.dataset.lang?'':b.dataset.lang;else cat=b.dataset.cat;renderCats();renderList();syncAdmin();});
+$('#admTog').addEventListener('click',()=>{admin=!admin;try{localStorage.setItem('kb-admin',admin?'1':'0')}catch{}syncAdmin();if(admin)window.scrollTo({top:0,behavior:'smooth'});});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)renderDet(+b.dataset.id)});
+$('#det').addEventListener('click',async e=>{
+  if(e.target.id==='back'){$('#det').classList.remove('open');return;}
+  const ex=e.target.closest('[data-q]');if(ex){$('#q').value=ex.dataset.q;renderList();return;}
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  try{await navigator.clipboard.writeText(codeStore[+b.dataset.copy]);b.textContent='คัดลอกแล้ว';b.classList.add('ok');}
+  catch{const pre=b.closest('.cb').querySelector('pre');const rg=document.createRange();rg.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(rg);b.textContent='เลือกโค้ดแล้ว กด Ctrl+C';}
+  setTimeout(()=>{b.textContent='คัดลอกโค้ด';b.classList.remove('ok')},1800);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus();}
+  if(e.key==='Escape'){if($('#det').classList.contains('open')&&window.innerWidth<=820)$('#det').classList.remove('open');else{$('#q').value='';renderList();}}
+});
+function fromHash(){const m=location.hash.match(/^#t-(\d+)$/);if(m)renderDet(+m[1]);}
+window.addEventListener('hashchange',fromHash);
+
+/* ---------- load ---------- */
+fetch('data.json').then(r=>r.json()).then(j=>{
+  D=j;
+  docs=D.items.map(r=>{
+    const h=r.sections.map(s=>s.heading).join(' '),x=r.sections.flatMap(s=>s.text).join(' ');
+    const c=r.sections.flatMap(s=>s.code.map(k=>k.src)).join(' ');
+    const k=[...r.tags,...r.aliases].join(' | ');
+    const v=new Set(low([r.title,k,h,x,c.slice(0,6000)].join(' ')).match(/[a-z][a-z0-9_.]{3,}/g)||[]);
+    return {r,t:low(r.title),k:low(k),h:low(h),x:low(x),c:low(c),v:[...v]};
+  });
+  const nc=docs.reduce((a,d)=>a+d.r.sections.reduce((b,s)=>b+s.code.length,0),0);
+  $('#sub').textContent=`${docs.length} เรื่อง · ${nc} ตัวอย่างโค้ด · C# WinForms · Telerik · SQL Server`;
+  $('#ex').innerHTML=['dgv ใส่สี','ตัดคำ sql','รวมไฟล์ pdf','สโต แก้ไขล่าสุด','muticombo','export excel','วันหยุด','ช้า'].map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('');
+  renderCats();renderList();fromHash();syncAdmin();
+}).catch(()=>{$('#list').innerHTML='<div class="empty">โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชหน้า</div>'});
+}
+</script>
+</body>
+</html>

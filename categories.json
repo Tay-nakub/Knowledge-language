@@ -1,0 +1,15 @@
+{
+ "connection": "การเชื่อมต่อฐานข้อมูลและการตั้งค่า",
+ "sql": "SQL Server — คำสั่ง Query",
+ "sql-admin": "SQL Server — ดูแลและค้นหาในฐานข้อมูล",
+ "gridview": "GridView / DataGridView",
+ "combobox": "ComboBox / MultiColumnComboBox / DropDown",
+ "ui": "Form และ Controls",
+ "datetime": "วันที่และเวลา",
+ "string": "ข้อความและตัวเลข",
+ "data": "DataTable / List / LINQ",
+ "file": "ไฟล์และโฟลเดอร์",
+ "excel-pdf": "Excel / PDF / Export",
+ "report": "Report / Crystal Reports / การพิมพ์",
+ "system": "ระบบ เครื่องมือ และอื่นๆ"
+}

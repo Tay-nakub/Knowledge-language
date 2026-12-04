@@ -1,0 +1,15 @@
+---
+title: "เติมเลข 0 ข้างหน้าให้ครบ 3 หลัก (001)"
+category: string
+tags: ["RIGHT", "padding", "sql"]
+aliases: []
+languages: ["csharp"]
+source_rows: ["0.33"]
+---
+
+# เติมเลข 0 ข้างหน้าให้ครบ 3 หลัก (001)
+
+```csharp
+DEclare @A int set @A=1
+select 'IT'+Convert(varchar(10),year(getdate()))+right('00'+Convert(varchar(10),Month(getdate())),2)+'-'+right('000'+Convert(varchar(10),@A),3)
+```
